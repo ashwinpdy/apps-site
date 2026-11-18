@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chlorofill — Support</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Gochi+Hand&display=swap">
+<style>
+:root{--paper:#F4EFE4;--card:#FBF7EE;--ink:#1E2430;--ink-soft:#4A5261;--cobalt:#2747B0;--mustard:#F0C552;--coral:#F0634A;--rule:#DED6C4;
+  --display:"Nunito",ui-rounded,system-ui,sans-serif;--hand:"Gochi Hand","Comic Sans MS",cursive;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--paper:#15192B;--card:#1F2540;--ink:#F4EFE4;--ink-soft:#B9BED0;--cobalt:#8EA6F2;--coral:#F58A76;--rule:#323A5C;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:600;font-size:17px;line-height:1.6;padding:40px 16px 64px}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-weight:900;font-size:clamp(34px,7vw,46px);line-height:1.05;margin:0}
+.by{margin:4px 0 0;color:var(--ink-soft);font-size:15px}
+.gulp{font-family:var(--hand);font-size:24px;color:var(--ink-soft);margin:0;line-height:1.3}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{font-weight:800;text-decoration:none;color:var(--ink);background:var(--mustard);padding:8px 16px;transform:rotate(-1deg);display:inline-block}
+nav a:nth-child(2){transform:rotate(1deg)} nav a.quiet{background:transparent;text-decoration:underline}
+section{background:var(--card);padding:26px clamp(18px,4vw,34px);box-shadow:0 4px 0 rgba(30,36,48,.08);display:flex;flex-direction:column;gap:14px;transform:rotate(-.3deg)}
+h2{font-weight:900;font-size:30px;margin:0;line-height:1.15}
+h3{font-weight:800;font-size:19px;margin:12px 0 0}
+p,li{margin:0;max-width:65ch} ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.contact{background:var(--paper);padding:12px 14px;font-weight:900;font-size:18px;color:var(--cobalt);word-break:break-all}
+.contact a{color:inherit}
+details{border-top:2px dashed var(--rule);padding-top:10px}
+summary{font-weight:900;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--coral);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p,details ul{margin-top:8px;color:var(--ink-soft)}
+.meta{color:var(--ink-soft);font-size:14px}
+.short{background:var(--paper);padding:14px 16px;border-left:6px solid var(--mustard)}
+footer{color:var(--ink-soft);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Chlorofill</h1>
+    <p class="by">A water tracker with a very dramatic plant · by Ashwin Tanjore Shyamsundar</p>
+  </header>
+  <p class="gulp">hi. i'm gulp. you must have questions. i have feelings.</p>
+  <nav aria-label="Sections"><a href="/chlorofill/">Support</a><a href="/chlorofill/privacy/">Privacy Policy</a><a class="quiet" href="/">All apps</a></nav>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p>Questions, bugs or ideas? Email me. I read everything and usually reply within a few days.</p>
+    <p class="contact"><a href="mailto:ashwintanjore@gmail.com">ashwintanjore@gmail.com</a></p>
+    <p class="meta">If something isn't working, mention your iPhone model and iOS version. A screenshot helps a lot.</p>
+
+    <h3>Common questions</h3>
+    <details><summary>I'm not getting reminders</summary>
+      <ul>
+        <li>Check that <b>Reminders</b> is on in Chlorofill's Settings.</li>
+        <li>Check that notifications are allowed: iPhone <b>Settings → Notifications → Chlorofill</b>.</li>
+        <li>Gulp only reminds you between your wake-up and wind-down times, and goes quiet once you've reached your daily goal.</li>
+        <li>Focus modes can hold notifications back. Add Chlorofill to the allowed apps if you want reminders during a Focus.</li>
+      </ul>
+    </details>
+    <details><summary>Why does Gulp's mood change?</summary>
+      <p>Gulp is content for about an hour and a half after a drink, gets thirsty after that, and starts wilting after about three and a half hours without water. Reach your goal and he celebrates for the rest of the day.</p>
+    </details>
+    <details><summary>How do I change my goal or wake-up times?</summary>
+      <p>Tap the sliders icon at the top right of the main screen. Your goal, wake-up and wind-down times, reminder interval and sounds are all there. To switch between a glass, mug or bottle, tap the size button next to "I drank a glass".</p>
+    </details>
+    <details><summary>I logged a drink by mistake</summary>
+      <p>Tap <b>Undo</b> on the strip that appears right after you log. On Apple Watch, tap the undo arrow at the top right.</p>
+    </details>
+    <details><summary>The widget or my watch isn't up to date</summary>
+      <p>Open Chlorofill on your iPhone for a moment; that refreshes the widget and sends the latest numbers to your watch. Your iPhone and watch need to be connected (nearby, with Bluetooth or Wi-Fi on). Drinks logged on the watch while it's away from the phone are sent over when they reconnect.</p>
+    </details>
+    <details><summary>Moving to a new iPhone</summary>
+      <p>With <b>iCloud backup</b> on in Chlorofill's Settings, your history, streak and settings come back when you install Chlorofill on a new iPhone signed in to the same Apple Account.</p>
+    </details>
+  </section>
+
+  <footer>&copy; 2026 Ashwin Tanjore Shyamsundar · Chlorofill for iPhone and Apple Watch</footer>
+</div>
+</body>
+</html>
