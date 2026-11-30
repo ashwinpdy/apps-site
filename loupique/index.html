@@ -131,6 +131,52 @@
   .fine{margin-top:22px;font-size:13px;color:var(--ter);max-width:26em}
   @media (max-width:900px){.playground{grid-template-columns:1fr}.dialbox{order:2}.dial{width:min(280px,72vw)}.simname{margin-top:20px}}
 
+
+  /* How it reads a photo */
+  .reads{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+  .stage{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#111;aspect-ratio:4/3}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .stage .blocks{image-rendering:pixelated;opacity:0;transition:opacity 320ms var(--out)}
+  .reads[data-step="1"] .stage .blocks,.reads[data-step="2"] .stage .blocks,.reads[data-step="3"] .stage .blocks{opacity:1}
+  .stage .tag{left:auto;right:22px}
+  .steps-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .steps-nav button{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:var(--r-pill);border:1px solid var(--line);background:transparent;color:var(--sec);font:500 14px/1 var(--sans);cursor:pointer;transition:transform 160ms var(--out),border-color 200ms ease,color 200ms ease;-webkit-tap-highlight-color:transparent}
+  .steps-nav button:active{transform:scale(.97)}
+  .steps-nav button i{font:500 11px/1 var(--mono);font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--frame)}
+  .steps-nav button[aria-pressed=true]{color:var(--paper);border-color:var(--paper)}
+  .steps-nav button[aria-pressed=true] i{background:var(--paper);color:var(--canvas);border-color:var(--paper)}
+  .panel{min-height:430px;margin-top:28px}
+  .panel h3{font-family:var(--serif);font-size:clamp(30px,3vw,40px);line-height:1.05}
+  .panel > p{margin-top:12px;color:var(--sec);max-width:30em}
+  .gauges{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:18px}
+  .gauge .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--sec)}
+  .gauge .top b{color:var(--paper);font-weight:500}
+  .gauge .track{position:relative;height:6px;border-radius:var(--r-pill);margin-top:10px;background:linear-gradient(90deg,#2B2B30,#3A3A40)}
+  .gauge .pos{position:absolute;inset:0;transition:transform 420ms var(--out)}
+  .gauge .dot{position:absolute;left:0;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px rgba(241,240,236,.12)}
+  .gauge .ends{display:flex;justify-content:space-between;margin-top:8px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ter)}
+  .more{margin-top:20px;font-size:14px;color:var(--ter)}
+  .votes{list-style:none;padding:0;margin:22px 0 0;position:relative}
+  .votes li{position:absolute;left:0;right:0;height:30px;display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;font-size:14px;color:var(--ter);transition:transform 520ms var(--out),color 200ms ease}
+  .votes li .bar{height:8px;border-radius:var(--r-pill);background:#2E2E33;overflow:hidden}
+  .votes li .bar span{display:block;height:100%;width:100%;border-radius:inherit;background:var(--frame);transform-origin:left;transition:transform 520ms var(--out),background-color 200ms ease}
+  .votes li.top3{color:var(--paper)}
+  .votes li.top3 .bar span{background:var(--paper)}
+  .votes li em{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--sec);min-width:96px;text-align:right}
+  .cams-toggle{display:inline-flex;margin-top:22px;padding:4px;border-radius:var(--r-pill);border:1px solid var(--line)}
+  .cams-toggle button{border:0;background:transparent;color:var(--sec);font:500 14px/1 var(--sans);padding:10px 16px;border-radius:var(--r-pill);cursor:pointer;transition:background-color 200ms ease,color 200ms ease}
+  .cams-toggle button[aria-pressed=true]{background:var(--paper);color:var(--canvas)}
+  .fit{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .fit li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md)}
+  .fit li i{grid-row:span 2;font:500 12px/1 var(--mono);font-style:normal;color:var(--ter);letter-spacing:.1em}
+  .fit li b{color:var(--paper);font-weight:500}
+  .fit li small{color:var(--clay);font-size:13px}
+  .fastpath{margin-top:clamp(28px,4vw,40px);display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:var(--r-lg);background:var(--raise);border:1px solid var(--line)}
+  .fastpath b{color:var(--paper);font-weight:500}
+  .fastpath p{color:var(--sec);font-size:15px}
+  .fastpath .vv{flex:none}
+  @media (max-width:900px){.reads{grid-template-columns:1fr}.panel{min-height:0}.votes li{grid-template-columns:120px 1fr auto}}
+
   /* Steps */
   .step{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
   .step:first-of-type{border-top:0;padding-top:0}
@@ -210,8 +256,8 @@
   <div class="wrap">
     <a class="brand" href="/loupique/" aria-label="Loupique home"><img src="/loupique/media/icon-512.png" alt=""><span>LOUPIQUE</span></a>
     <nav aria-label="Loupique">
-      <a href="#film" class="wide">Film</a>
       <a href="#dial" class="wide">Try it</a>
+      <a href="#reads" class="wide">How it reads</a>
       <a href="#how" class="wide">How it works</a>
       <a href="/loupique/support/">Support</a>
       <a href="/loupique/privacy/">Privacy</a>
@@ -310,6 +356,43 @@
           </div>
           <p class="fine">Colour and tone only, like the app’s previews. Grain, clarity and sharpness happen in your camera.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reads" aria-labelledby="reads-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="reads-h">How it reads <em>a photo.</em></h2>
+        <p>No guesswork you can’t see. Here is what Loupique does with a photo, step by step, using the app’s own reader on four sample photos.</p>
+      </div>
+      <div class="reads" id="readsEl" data-step="1">
+        <div>
+          <div class="stage corners"><i aria-hidden="true"></i>
+            <img id="rdPhoto" src="/loupique/media/read-roses.webp" alt="Pink roses in a garden." width="733" height="1100">
+            <img id="rdBlocks" class="blocks" src="/loupique/media/read-roses-blocks.png" alt="" aria-hidden="true" width="64" height="96">
+            <span class="tag" id="rdTag" aria-hidden="true">64 × 96 blocks</span>
+          </div>
+          <div class="scenes" role="group" aria-label="Sample photo">
+            <button type="button" data-rd="roses" aria-pressed="true"><img src="/loupique/media/read-roses-blocks.png" alt="">Roses</button>
+            <button type="button" data-rd="cafe" aria-pressed="false"><img src="/loupique/media/read-cafe-blocks.png" alt="">Café</button>
+            <button type="button" data-rd="harbour" aria-pressed="false"><img src="/loupique/media/read-harbour-blocks.png" alt="">Harbour</button>
+            <button type="button" data-rd="arch" aria-pressed="false"><img src="/loupique/media/read-arch-blocks.png" alt="">Lighthouse</button>
+          </div>
+        </div>
+        <div>
+          <div class="steps-nav" role="group" aria-label="Step">
+            <button type="button" data-st="1" aria-pressed="true"><i>1</i>Shrink</button>
+            <button type="button" data-st="2" aria-pressed="false"><i>2</i>Measure</button>
+            <button type="button" data-st="3" aria-pressed="false"><i>3</i>Vote</button>
+            <button type="button" data-st="4" aria-pressed="false"><i>4</i>Camera</button>
+          </div>
+          <div class="panel" id="rdPanel" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="fastpath">
+        <b class="vv" aria-hidden="true">VV</b>
+        <p><b>Shot on a Fujifilm?</b> Before any of this, Loupique checks the file. If the camera stored its recipe there, Loupique reads it exactly and skips the estimate. Share the original file, as messengers often strip it out.</p>
       </div>
     </div>
   </section>
@@ -463,6 +546,85 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) duos.forEach(d => d.classList.add('shown'));
   else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } }), { threshold: .35 }); duos.forEach(d => io.observe(d)); }
 
+
+  // How it reads a photo: real results from a port of the app's reader, precomputed for four photos.
+  const RD = {"roses":{"label":"Roses","ranking":[{"sim":"Velvia","p":0.997},{"sim":"Classic Chrome","p":0.001},{"sim":"Astia","p":0.0},{"sim":"Classic Neg","p":0.0},{"sim":"Provia","p":0.0},{"sim":"Reala Ace","p":0.0},{"sim":"Eterna Bleach Bypass","p":0.0},{"sim":"Pro Neg Std","p":0.0},{"sim":"Pro Neg Hi","p":0.0},{"sim":"Nostalgic Neg","p":0.0},{"sim":"Acros","p":0.0},{"sim":"Eterna","p":0.0}],"readings":{"highlights":"Cool highlights","contrast":"Even contrast","colour":"Rich colour","shadows":"Deep shadows"},"stats":{"warmth":-5.5,"contrast":67.0,"chroma":34.7,"shadow":1.3},"w":64,"h":96},"cafe":{"label":"Caf\u00e9","ranking":[{"sim":"Astia","p":0.591},{"sim":"Nostalgic Neg","p":0.231},{"sim":"Velvia","p":0.115},{"sim":"Provia","p":0.039},{"sim":"Reala Ace","p":0.017},{"sim":"Pro Neg Hi","p":0.002},{"sim":"Classic Chrome","p":0.001},{"sim":"Eterna Bleach Bypass","p":0.001},{"sim":"Pro Neg Std","p":0.001},{"sim":"Eterna","p":0.001},{"sim":"Classic Neg","p":0.0},{"sim":"Acros","p":0.0}],"readings":{"highlights":"Warm highlights","contrast":"Even contrast","colour":"Natural colour","shadows":"Deep shadows"},"stats":{"warmth":9.9,"contrast":75.5,"chroma":18.2,"shadow":3.0},"w":96,"h":64},"harbour":{"label":"Harbour","ranking":[{"sim":"Classic Chrome","p":0.997},{"sim":"Nostalgic Neg","p":0.001},{"sim":"Astia","p":0.0},{"sim":"Provia","p":0.0},{"sim":"Pro Neg Std","p":0.0},{"sim":"Reala Ace","p":0.0},{"sim":"Eterna Bleach Bypass","p":0.0},{"sim":"Eterna","p":0.0},{"sim":"Pro Neg Hi","p":0.0},{"sim":"Classic Neg","p":0.0},{"sim":"Velvia","p":0.0},{"sim":"Acros","p":0.0}],"readings":{"highlights":"Cool highlights","contrast":"Even contrast","colour":"Restrained colour","shadows":"Lifted, soft shadows"},"stats":{"warmth":-7.9,"contrast":59.9,"chroma":11.6,"shadow":19.1},"w":96,"h":64},"arch":{"label":"Lighthouse","ranking":[{"sim":"Velvia","p":0.866},{"sim":"Astia","p":0.089},{"sim":"Nostalgic Neg","p":0.028},{"sim":"Provia","p":0.008},{"sim":"Reala Ace","p":0.007},{"sim":"Classic Chrome","p":0.001},{"sim":"Eterna Bleach Bypass","p":0.0},{"sim":"Pro Neg Hi","p":0.0},{"sim":"Pro Neg Std","p":0.0},{"sim":"Classic Neg","p":0.0},{"sim":"Acros","p":0.0},{"sim":"Eterna","p":0.0}],"readings":{"highlights":"Neutral highlights","contrast":"Even contrast","colour":"Rich colour","shadows":"Deep shadows"},"stats":{"warmth":1.6,"contrast":79.1,"chroma":24.6,"shadow":2.3},"w":96,"h":64}};
+  const rdEl = document.getElementById('readsEl'), rdPanel = document.getElementById('rdPanel');
+  const rdPhoto = document.getElementById('rdPhoto'), rdBlocks = document.getElementById('rdBlocks'), rdTag = document.getElementById('rdTag');
+  const ALT = { roses: 'Pink roses in a garden.', cafe: 'Orange juice and a croissant on a café table in sunlight.', harbour: 'Boats moored in a harbour on a bright day.', arch: 'A lighthouse on blue sea, seen through a stone arch.' };
+  const SHORT = { 'Provia':'PR','Velvia':'VV','Astia':'AS','Classic Chrome':'CC','Reala Ace':'RA','Pro Neg Hi':'NH','Pro Neg Std':'NS','Classic Neg':'CN','Nostalgic Neg':'NN','Eterna':'ET','Eterna Bleach Bypass':'BB','Acros':'AC' };
+  const NEAREST = { 'Reala Ace':['Provia','Pro Neg Hi','Astia'], 'Nostalgic Neg':['Reala Ace','Provia','Pro Neg Std'] };
+  let rdScene = 'roses', rdStep = 1, rdCam = 'new';
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const esc = t => String(t).replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' })[c]);
+  function fit(ranking, older) {
+    const seen = new Set(), out = [];
+    for (const c of ranking) {
+      if (out.length === 3) break;
+      let sim = c.sim, from = null;
+      if (older && (sim === 'Reala Ace' || sim === 'Nostalgic Neg')) { from = sim; sim = NEAREST[sim].find(s => s !== 'Reala Ace' && s !== 'Nostalgic Neg') || 'Provia'; }
+      if (seen.has(sim)) continue;
+      seen.add(sim); out.push({ sim, from });
+    }
+    return out;
+  }
+  function panel() {
+    const d = RD[rdScene];
+    if (rdStep === 1) return `<h3>Shrink it.</h3><p>The photo is scaled down to ${d.w} × ${d.h} blocks, each the average of the pixels under it. Detail goes; colour and tone stay. It’s the same preparation the reader was trained on, and it’s why reading takes a moment, not a server.</p>`;
+    if (rdStep === 2) {
+      const g = [
+        ['Highlights', d.readings.highlights, 'Cool', 'Warm', clamp01((d.stats.warmth + 10) / 20)],
+        ['Contrast', d.readings.contrast, 'Gentle', 'Firm', clamp01((d.stats.contrast - 40) / 55)],
+        ['Colour', d.readings.colour, 'None', 'Rich', clamp01(d.stats.chroma / 40)],
+        ['Shadows', d.readings.shadows, 'Deep', 'Lifted', clamp01(d.stats.shadow / 30)]
+      ];
+      return `<h3>Measure it.</h3><p>From those blocks the reader takes 76 measurements of colour and tone: how bright the darkest and lightest parts are, how warm the whites sit, how rich each colour family is. Four of them, in plain words:</p>
+        <ul class="gauges">${g.map(x => `<li class="gauge"><div class="top"><span>${x[0]}</span><b>${esc(x[1])}</b></div><div class="track"><span class="pos" style="transform:translateX(${(x[4]*100).toFixed(1)}%)"><i class="dot"></i></span></div><div class="ends"><span>${x[2]}</span><span>${x[3]}</span></div></li>`).join('')}</ul>
+        <p class="more">And 72 more, across twelve colour families and five brightness bands.</p>`;
+    }
+    if (rdStep === 3) {
+      return `<h3>Let the models vote.</h3><p>Four small decision-tree models, trained on thousands of real Fujifilm photos, each score all twelve simulations. Their votes are combined into one ranking, and the top three become your looks.</p>
+        <ol class="votes" id="votes" style="height:${12 * 34}px">${d.ranking.map((c, i) => `<li data-sim="${esc(c.sim)}"><span>${esc(c.sim)}</span><span class="bar"><span></span></span><em></em></li>`).join('')}</ol>`;
+    }
+    const looks = fit(d.ranking, rdCam === 'old');
+    return `<h3>Fit your camera.</h3><p>Older bodies lack the newest simulations. If one comes up, Loupique swaps in the closest one your camera has, and never shows the same simulation twice.</p>
+      <div class="cams-toggle" role="group" aria-label="Camera"><button type="button" data-cam="new" aria-pressed="${rdCam === 'new'}">X-E5, X-M5, X-T5</button><button type="button" data-cam="old" aria-pressed="${rdCam === 'old'}">X-T4, X-Pro3, X100V</button></div>
+      <ol class="fit">${looks.map((l, i) => `<li><i>0${i + 1}</i><b>${esc(l.sim)}</b>${l.from ? `<small>In place of ${esc(l.from)}, which this camera doesn’t have</small>` : `<small style="color:var(--ter)">${['Closest','Also likely','Worth a try'][i]}</small>`}</li>`).join('')}</ol>
+      ${rdCam === 'old' && !looks.some(l => l.from) ? `<p class="more">Nothing to swap for this photo: all three exist on these cameras. Try the café or the harbour.</p>` : ''}`;
+  }
+  function layoutVotes(animate) {
+    const list = document.getElementById('votes'); if (!list) return;
+    const d = RD[rdScene], max = d.ranking[0].p;
+    const rank = Object.fromEntries(d.ranking.map((c, i) => [c.sim, i]));
+    list.querySelectorAll('li').forEach(li => {
+      const i = rank[li.dataset.sim], c = d.ranking[i];
+      li.style.transform = `translateY(${i * 34}px)`;
+      li.classList.toggle('top3', i < 3);
+      li.querySelector('em').textContent = i < 3 ? ['Closest','Also likely','Worth a try'][i] : '';
+      // Cube root so the long tail stays visible next to a confident winner.
+      li.querySelector('.bar span').style.transform = `scaleX(${animate ? Math.max(.03, Math.cbrt(c.p / max)) : .03})`;
+    });
+  }
+  function renderPanel() {
+    rdPanel.innerHTML = panel();
+    rdEl.dataset.step = rdStep;
+    document.querySelectorAll('.steps-nav button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.st === rdStep));
+    if (rdStep === 3) { layoutVotes(false); requestAnimationFrame(() => requestAnimationFrame(() => layoutVotes(true))); }
+    rdPanel.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => { rdCam = b.dataset.cam; renderPanel(); });
+  }
+  document.querySelectorAll('.steps-nav button').forEach(b => b.onclick = () => { rdStep = +b.dataset.st; renderPanel(); });
+  document.querySelectorAll('[data-rd]').forEach(b => b.onclick = () => {
+    rdScene = b.dataset.rd;
+    document.querySelectorAll('[data-rd]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const d = RD[rdScene];
+    rdPhoto.src = `/loupique/media/read-${rdScene}.webp`; rdPhoto.alt = ALT[rdScene];
+    rdBlocks.src = `/loupique/media/read-${rdScene}-blocks.png`;
+    rdTag.textContent = `${d.w} × ${d.h} blocks`;
+    if (rdStep === 3) { const list = document.getElementById('votes'); if (list) { layoutVotes(true); return; } }
+    renderPanel();
+  });
+  renderPanel();
+
   // The twelve simulations, in the engine's order, with the app's own copy.
   const sims = [
     ['provia','PR','Provia','Clean and true','Balanced colour and contrast, a neutral starting point.'],
@@ -600,9 +762,9 @@
   };
   dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end);
 
-  document.querySelectorAll('.scenes button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#dial .scenes button').forEach(b => b.onclick = () => {
     scene = b.dataset.scene;
-    document.querySelectorAll('.scenes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('#dial .scenes button').forEach(x => x.setAttribute('aria-pressed', x === b));
     preload(scene); show(idx, false);
   });
 
