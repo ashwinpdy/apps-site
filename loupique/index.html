@@ -55,6 +55,7 @@
   @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
   .p-main.in{animation:phoneUp 800ms var(--out) 160ms both}
   @keyframes phoneUp{from{opacity:0;transform:translate(-50%,48px)}}
+  .seen .in{animation:none!important}
   .p-left.in{animation:fanL 900ms var(--spring) 420ms both}
   .p-right.in{animation:fanR 900ms var(--spring) 420ms both}
   @keyframes fanL{from{opacity:0;transform:rotate(0) translateX(38%)}}
@@ -202,16 +203,18 @@
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem('lq-seen'))document.documentElement.classList.add('seen');sessionStorage.setItem('lq-seen','1')}catch(e){}</script>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" id="bar">
   <div class="wrap">
     <a class="brand" href="/loupique/" aria-label="Loupique home"><img src="/loupique/media/icon-512.png" alt=""><span>LOUPIQUE</span></a>
     <nav aria-label="Loupique">
-      <a href="#film">Film</a>
-      <a href="#dial">Try it</a>
-      <a href="#how">How it works</a>
+      <a href="#film" class="wide">Film</a>
+      <a href="#dial" class="wide">Try it</a>
+      <a href="#how" class="wide">How it works</a>
       <a href="/loupique/support/">Support</a>
+      <a href="/loupique/privacy/">Privacy</a>
     </nav>
     <a class="pill" href="#get">Get Loupique</a>
   </div>
