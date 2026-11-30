@@ -16,3 +16,5 @@ Loupique's support page moved from `/loupique/` to `/loupique/support/` (Nov 202
 The film looks in `loupique/looks/` are rendered with the app's own colour tables (`luts.bin`), default settings, from photos bundled in the app.
 
 The launch film (`loupique/media/film-1080.mp4`) is a 1080p web encode of *Loupique launch film - 4K (music).mp4* from the showreel kit. App screens in `loupique/media/` are the kit's exact screenshots, resized to 900 px wide.
+
+Shared styles for all three Loupique pages (tokens, top bar, footer) live in `loupique/site.css`. Support and privacy keep their addresses and use the same top bar and footer as the showcase.

@@ -2,64 +2,131 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loupique — Privacy policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loupique: Privacy policy</title>
+<meta name="description" content="Loupique collects no data. Your photos never leave your phone.">
+<meta name="theme-color" content="#0E0E10">
+<link rel="canonical" href="https://apps.ashwintanjore.com/loupique/privacy/">
+<link rel="icon" type="image/png" href="/loupique/media/favicon.png">
+<link rel="apple-touch-icon" href="/loupique/media/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/loupique/site.css">
 <style>
-  :root{--canvas:#0F0F10;--surface:#161617;--line:#232326;--paper:#F1F0EC;--body:#C9C8C4;--sec:#A9A9AE;--ter:#929297}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--canvas);color:var(--body);font:400 17px/1.6 Geist,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  main{max-width:680px;margin:0 auto;padding:72px 24px 96px}
-  .eyebrow{font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ter)}
-  h1{color:var(--paper);font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 12px}
-  .lede{color:var(--sec);font-size:19px;margin:0 0 40px}
-  nav{display:flex;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:48px}
-  nav a{color:var(--paper);text-decoration:none;font:500 13px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-  nav a:hover{text-decoration:underline}
-  section{margin-bottom:64px;scroll-margin-top:24px}
-  h2{color:var(--paper);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:0 0 18px}
-  h3{color:var(--paper);font-weight:500;font-size:18px;margin:32px 0 6px}
-  p{margin:0 0 14px}
-  a{color:var(--paper)}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:20px 0}
-  .card strong{color:var(--paper);font-weight:500}
-  ul{padding-left:20px;margin:0 0 14px} li{margin-bottom:6px}
-  footer{border-top:1px solid var(--line);padding-top:22px;color:var(--ter);font-size:14px}
+  .doc-head{padding:clamp(56px,8vw,104px) 0 clamp(40px,5vw,64px)}
+  .doc-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,7.4vw,104px);line-height:.95;letter-spacing:-.02em;margin-top:22px}
+  .doc-head p{margin-top:22px;max-width:34em;color:var(--sec);font-size:clamp(17px,1.5vw,20px)}
+  .doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(32px,6vw,96px);padding-bottom:clamp(88px,10vw,140px);align-items:start}
+  .aside{position:sticky;top:96px;background:var(--raise);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+  .aside h2{font-family:var(--serif);font-size:32px;line-height:1.05}
+  .aside p{margin-top:12px;color:var(--sec);font-size:15px}
+  .aside .pill{margin-top:22px}
+  .aside .alt{display:block;margin-top:18px;font-size:14px;color:var(--sec)}
+  .qa{border-top:1px solid var(--line);padding:clamp(24px,3vw,36px) 0}
+  .qa:first-child{border-top:0;padding-top:0}
+  .qa h2{font-family:var(--serif);font-size:clamp(28px,2.6vw,36px);line-height:1.1;letter-spacing:-.005em}
+  .qa p{margin-top:12px;color:var(--sec);max-width:38em}
+  .short{background:var(--raise);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(28px,5vw,48px)}
+  .short p{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);line-height:1.1;color:var(--paper);max-width:20em}
+  .path{margin:clamp(36px,5vw,56px) 0 0;display:flex;align-items:center;gap:clamp(16px,3vw,32px);flex-wrap:wrap}
+  .device{position:relative;flex:1 1 520px;display:flex;align-items:center;gap:0;padding:28px clamp(16px,3vw,32px) 34px;border:1.5px solid var(--frame);border-radius:var(--r-xl)}
+  .device-label{position:absolute;left:24px;bottom:-10px;padding:0 10px;background:#111113;font:500 11px/20px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ter)}
+  .node{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none;width:96px;text-align:center;font-size:13px;color:var(--sec)}
+  .node img{border-radius:var(--r-sm);height:44px;width:auto}
+  .node.core img{border-radius:12px;box-shadow:0 0 0 6px rgba(241,240,236,.04)}
+  .vv{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--frame);font:500 14px var(--sans);color:var(--paper)}
+  .wire{flex:1;height:1.5px;min-width:16px;background:repeating-linear-gradient(90deg,var(--frame) 0 6px,transparent 6px 11px);margin-bottom:24px}
+  .cloud{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ter);font-size:13px;opacity:.8}
+  @media (max-width:560px){.node{width:72px;font-size:12px}.cloud{flex-direction:row}}
+  .device-label{background:var(--raise)!important}
+  @media (max-width:900px){.doc{grid-template-columns:1fr}.aside{position:static}}
 </style>
-<style>.top{display:flex;align-items:center;gap:16px}.top img{width:64px;height:64px;border-radius:15px}nav a.on{text-decoration:underline}</style>
 </head>
 <body>
-<main>
-  <div class="top"><img src="/loupique/icon.png" alt="Loupique app icon"><div><div class="eyebrow">Loupique · iPhone &amp; Android</div><h1 style="margin:8px 0 0">Privacy policy</h1></div></div>
-  <p class="lede" style="margin-top:20px">Loupique reads the look of a photo and suggests Fujifilm film recipes that recreate it, entirely on your phone.</p>
-  <nav><a href="/loupique/">Overview</a><a href="/loupique/support/">Support</a><a href="/loupique/privacy/" class="on">Privacy policy</a><a href="/">All apps</a></nav>
-<section id="privacy">
-    
-    <p class="eyebrow" style="margin-bottom:18px">Effective 28 November 2026</p>
-    <div class="card">
-      <p><strong>Short version:</strong> Loupique collects no data. Your photos never leave your phone.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="/loupique/" aria-label="Loupique home"><img src="/loupique/media/icon-512.png" alt=""><span>LOUPIQUE</span></a>
+    <nav aria-label="Loupique">
+      <a href="/loupique/">Overview</a>
+      <a href="/loupique/support/">Support</a>
+      <a href="/loupique/privacy/" aria-current="page">Privacy</a>
+    </nav>
+    <a class="pill" href="/loupique/#get">Get Loupique</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="doc-head">
+      <span class="label">Effective 28 November 2026</span>
+      <h1>Privacy policy</h1>
+      <p>Loupique reads the look of a photo and suggests Fujifilm film recipes that recreate it, entirely on your phone.</p>
     </div>
-
-    <h3>Photos</h3>
-    <p>Photos you choose are opened with the system photo picker (Apple's on iPhone, Android's on Android), which shares only the photos you select; Loupique never has access to the rest of your library. They are analysed on the device and are never uploaded, stored on a server or shared.</p>
-
-    <h3>Saved recipes</h3>
-    <p>Recipes you save, with small preview thumbnails, are stored in the app's own storage on your phone. They are removed when you delete them or uninstall the app. On iPhone they may be included in your own device backups, which Apple handles under your account. On Android they are excluded from cloud backup and move only with a direct device-to-device transfer that you start.</p>
-
-    <h3>No accounts, analytics, ads or tracking</h3>
-    <p>Loupique has no sign-in, makes no network requests of its own, contains no analytics, advertising or third-party SDKs, and does not track you across apps or websites.</p>
-
-    <h3>Purchases</h3>
-    <p>Loupique is free during early access and offers no purchases. If an optional one-time unlock is added later, it will be processed by Apple through the App Store or by Google through Google Play. Loupique will never receive your payment details, only whether the unlock has been purchased. This policy will be updated before that happens.</p>
-
-    <h3>Children</h3>
-    <p>Because no personal data is collected, none is collected from children.</p>
-
-    <h3>Changes and contact</h3>
-    <p>If this policy changes, the new version will be posted here with a new effective date. Questions: <a href="mailto:ashwintanjore@gmail.com">ashwintanjore@gmail.com</a>.</p>
-  </section>
-  <footer>Loupique is an independent app and is not affiliated with FUJIFILM Corporation. FUJIFILM and its film simulation names are trademarks of FUJIFILM Corporation. © 2026 Ashwin Tanjore Shyamsundar.</footer>
+    <div class="short">
+      <p>Loupique collects no data. Your photos never <em>leave your phone.</em></p>
+      <figure class="path" aria-label="Your photo goes into Loupique and a recipe comes out, all inside the phone. Nothing goes to a server.">
+            <div class="device">
+              <div class="node"><img src="/loupique/looks/arch-provia.webp" alt="" width="64" height="43"><span>Your photo</span></div>
+              <i class="wire" aria-hidden="true"></i>
+              <div class="node core"><img src="/loupique/media/icon-512.png" alt="" width="44" height="44"><span>Read on device</span></div>
+              <i class="wire" aria-hidden="true"></i>
+              <div class="node"><b class="vv">VV</b><span>Your recipe</span></div>
+              <small class="device-label">Your phone</small>
+            </div>
+            <div class="cloud" aria-hidden="true"><svg width="40" height="28" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 25h19a8 8 0 0 0 1-15.9A11 11 0 0 0 9.6 11 7 7 0 0 0 11 25z"/><path d="M5 3l30 22" stroke-linecap="round"/></svg><span>No server</span></div>
+        </figure>
+    </div>
+    <div class="doc" style="margin-top:clamp(56px,7vw,96px)">
+      <aside class="aside" aria-labelledby="contact-h">
+        <h2 id="contact-h">Questions?</h2>
+        <p>Anything about your data or this policy, write to me.</p>
+        <a class="pill" href="mailto:ashwintanjore@gmail.com">ashwintanjore@gmail.com</a>
+        <a class="alt" href="/loupique/support/">Visit support</a>
+      </aside>
+      <div>
+        <div class="qa">
+          <h2>Photos</h2>
+          <p>Photos you choose are opened with the system photo picker (Apple's on iPhone, Android's on Android), which shares only the photos you select; Loupique never has access to the rest of your library. They are analysed on the device and are never uploaded, stored on a server or shared.</p>
+        </div>
+        <div class="qa">
+          <h2>Saved recipes</h2>
+          <p>Recipes you save, with small preview thumbnails, are stored in the app's own storage on your phone. They are removed when you delete them or uninstall the app. On iPhone they may be included in your own device backups, which Apple handles under your account. On Android they are excluded from cloud backup and move only with a direct device-to-device transfer that you start.</p>
+        </div>
+        <div class="qa">
+          <h2>No accounts, analytics, ads or tracking</h2>
+          <p>Loupique has no sign-in, makes no network requests of its own, contains no analytics, advertising or third-party SDKs, and does not track you across apps or websites.</p>
+        </div>
+        <div class="qa">
+          <h2>Purchases</h2>
+          <p>Loupique is free during early access and offers no purchases. If an optional one-time unlock is added later, it will be processed by Apple through the App Store or by Google through Google Play. Loupique will never receive your payment details, only whether the unlock has been purchased. This policy will be updated before that happens.</p>
+        </div>
+        <div class="qa">
+          <h2>Children</h2>
+          <p>Because no personal data is collected, none is collected from children.</p>
+        </div>
+        <div class="qa">
+          <h2>Changes and contact</h2>
+          <p>If this policy changes, the new version will be posted here with a new effective date. Questions: <a href="mailto:ashwintanjore@gmail.com">ashwintanjore@gmail.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/loupique/">Overview</a>
+      <a href="/loupique/support/">Support</a>
+      <a href="/loupique/privacy/">Privacy</a>
+      <a href="/">All apps</a>
+      <a href="https://ashwintanjore.com/">Made by Ashwin Tanjore</a>
+    </nav>
+    <p>Loupique is an independent app and is not affiliated with FUJIFILM Corporation. FUJIFILM and its film simulation names are trademarks of FUJIFILM Corporation. © 2026 Ashwin Tanjore Shyamsundar.</p>
+  </div>
+</footer>
+<script>
+  (() => { const b = document.getElementById('bar'); const f = () => b.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', f, { passive: true }); f(); })();
+</script>
 </body>
 </html>
